@@ -1,0 +1,89 @@
+{% extends 'core/base.html' %}
+
+{% block title %}{{ time.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ time.name }}</h1>
+
+{% if cidade_confirmada == False %}
+<div class="alert-warning">
+  ⚠️ A cidade informada (<strong>{{ time.city }}</strong>) pode estar incorreta para este time.
+</div>
+{% endif %}
+
+<div class="detail-card">
+  <div class="detail-card-header"></div>
+  <div class="detail-card-body">
+
+    {% if escudo or uniforme %}
+    <div style="display: flex; align-items: center; gap: 24px; margin-bottom: 28px;">
+      {% if escudo %}
+      <img src="{{ escudo }}" alt="Escudo {{ time.name }}" class="escudo">
+      {% endif %}
+      {% if uniforme %}
+      <img src="{{ uniforme }}" alt="Uniforme {{ time.name }}" style="width: 180px; border-radius: 6px;">
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <div class="info-row">
+      <span class="info-label">Nome</span>
+      <span>{{ time.name }}</span>
+    </div>
+
+    <div class="info-row">
+      <span class="info-label">Cidade</span>
+      <span>
+        {{ time.city }}
+        {% if cidade_confirmada %}
+        <span class="badge-confirmada">✓ Confirmada</span>
+        {% endif %}
+      </span>
+    </div>
+
+    {% if founded_year %}
+    <div class="info-row">
+      <span class="info-label">Ano de Fundação</span>
+      <span>{{ founded_year }}</span>
+    </div>
+    {% endif %}
+
+    <div class="info-row">
+      <span class="info-label">Liga</span>
+      <span>{{ time.liga.name }}</span>
+    </div>
+
+    {% if estadio %}
+    <div class="info-row">
+      <span class="info-label">Estádio</span>
+      <span>{{ estadio }}</span>
+    </div>
+    {% endif %}
+
+    {% if capacidade %}
+    <div class="info-row">
+      <span class="info-label">Capacidade</span>
+      <span>{{ capacidade }} pessoas</span>
+    </div>
+    {% endif %}
+
+    {% if instagram %}
+    <div class="info-row">
+      <span class="info-label">Instagram</span>
+      <span>
+        <a href="https://{{ instagram }}" target="_blank" class="instagram-link">
+          @{{ instagram|cut:"instagram.com/" }}
+        </a>
+      </span>
+    </div>
+    {% endif %}
+
+    <div class="form-actions" style="margin-top: 28px;">
+      <a href="{% url 'time_edit' time.pk %}" class="btn btn-secondary">Editar</a>
+      <a href="{% url 'time_delete' time.pk %}" class="btn btn-danger">Deletar</a>
+      <a href="{% url 'time_list' %}" class="btn btn-secondary">Voltar</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

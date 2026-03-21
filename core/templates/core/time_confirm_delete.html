@@ -1,0 +1,18 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Deletar Time{% endblock %}
+
+{% block content %}
+<h1>Deletar Time</h1>
+
+<div class="confirm-card">
+  <p>Tem certeza que deseja deletar o time <strong>{{ time.name }}</strong>? Essa ação não pode ser desfeita.</p>
+  <form method="post">
+    {% csrf_token %}
+    <div class="form-actions">
+      <button type="submit" class="btn btn-danger">Sim, deletar</button>
+      <a href="{% url 'time_list' %}" class="btn btn-secondary">Cancelar</a>
+    </div>
+  </form>
+</div>
+{% endblock %}

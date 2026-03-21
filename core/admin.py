@@ -1,3 +1,5 @@
 from django.contrib import admin
+from .models import Liga, Time
 
-# Register your models here.
+admin.site.register(Liga)
+admin.site.register(Time)
